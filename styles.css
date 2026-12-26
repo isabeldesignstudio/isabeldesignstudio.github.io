@@ -73,3 +73,7 @@ dialog{padding:16px;max-width:min(92vw,900px);border:0;border-radius:16px;backgr
 .contact h1{margin-bottom:30px}.contact form{gap:16px}.contact input{padding-block:7px}
 }
 @media(prefers-contrast:more){.pill,.topbar nav a{color:#171717}.topbar nav a.about-tab,.pill{border:1px solid #171717}}
+
+/* Keep the desktop aspect-ratio composition within the viewport. */
+.home,.about{width:100%}
+@media(max-width:360px){.topbar nav a{padding-inline:9px}.mark{width:46px;right:7px}}
