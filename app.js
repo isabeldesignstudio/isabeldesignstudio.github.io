@@ -15,7 +15,7 @@ const home=()=>`<section class="home" aria-label="Isabel Design Studio portfolio
 const about=()=>`<section class="about" aria-labelledby="about-title"><img class="portrait" src="assets/portrait.png" alt="Isabel, creative director"><img class="keychain" alt="" src="assets/graphic-3.png"><h1 id="about-title">about me</h1><div class="about-copy"><p>Creative Director &amp; Social Media Strategist with 7+ years of experience leading brand identity, short-form video production, and visual content strategy.</p><p>Specialized in graphic, editorial, and UI design, with a proven track record in structuring content matrices, crafting high-converting briefs/copy, and producing high-impact visual assets across multi channel social platforms.</p></div>${pills()}</section>`;
 const logofolio=()=>`<section class="logofolio"><h2>LOGOFOLIO</h2><div class="logo-grid">${['GeoSkin beauty','esbuild','Ragged Shore','Flavor Ella','Magic Playground','DAE BIK!','María Antúnez'].map((label,i)=>`<img src="assets/graphic-${i+4}.png" alt="${label}">`).join('')}</div></section>`;
 const category=c=>`<section class="category ${c.key==='brand'?'brand-page':''}"><div class="category-title"><img src="assets/graphic-1.png" alt="Isabel design studio"><h1>${c.title}</h1></div><section class="carousel" aria-label="${c.title} portfolio carousel" aria-roledescription="carousel"><button class="arrow prev" aria-label="Previous work"></button><div class="carousel-viewport"><div class="cards" aria-live="polite"></div></div><button class="arrow next" aria-label="Next work"></button><span class="sr-only" id="carousel-status"></span></section>${c.key==='brand'?logofolio():''}</section>`;
-const contact=()=>`<section class="contact"><h1>let’s start your</h1><div class="form-wrap"><div class="pill new-project">new project!<img alt="" src="assets/star.png"></div><form id="contact-form" action="https://formsubmit.co/yisabelandrade@gmail.com" method="POST"><input type="hidden" name="_subject" value="New portfolio inquiry | Isabel Design Studio"><input type="text" name="_honey" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Name<input name="name" required placeholder="Value" autocomplete="given-name"></label><label>Surname<input name="surname" required placeholder="Value" autocomplete="family-name"></label><label>Email<input name="email" type="email" required placeholder="Value" autocomplete="email"></label><label>Message<textarea name="message" required placeholder="Value"></textarea></label><button type="submit">Submit</button></form><p class="form-note">Your message is sent through FormSubmit. You can also email <a href="mailto:yisabelandrade@gmail.com">yisabelandrade@gmail.com</a>.</p><p class="form-status" role="status"></p></div></section>`;
+const contact=()=>`<section class="contact"><h1>let’s start your</h1><div class="form-wrap"><div class="pill new-project">new project!<img alt="" src="assets/star.png"></div><form id="contact-form" action="https://formsubmit.co/yisabelandrade@gmail.com" method="POST"><input type="hidden" name="_next" value="https://isabeldesignstudio.github.io/#contact"><input type="hidden" name="_subject" value="New portfolio inquiry | Isabel Design Studio"><input type="text" name="_honey" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true"><label>Name<input name="name" required placeholder="Value" autocomplete="given-name"></label><label>Surname<input name="surname" required placeholder="Value" autocomplete="family-name"></label><label>Email<input name="email" type="email" required placeholder="Value" autocomplete="email"></label><label>Message<textarea name="message" required placeholder="Value"></textarea></label><button type="submit">Submit</button><button type="button" class="standard-submit" hidden>Open standard submission</button></form><p class="form-note">Your message is sent through FormSubmit. You can also email <a href="mailto:yisabelandrade@gmail.com">yisabelandrade@gmail.com</a>.</p><p class="form-status" role="status"></p></div></section>`;
 function renderCards(c){
  const mobile=matchMedia('(max-width:540px)').matches,step=mobile?1:3,total=6;carouselIndex=((carouselIndex%total)+total)%total;
  let start=mobile?carouselIndex:Math.floor(carouselIndex/3)*3;
@@ -55,16 +55,17 @@ function render(){
   renderCards(c);
  }
  if(route==='contact'){
-  const form=view.querySelector('#contact-form'),status=view.querySelector('.form-status'),button=form.querySelector('button[type="submit"]');
+  const form=view.querySelector('#contact-form'),status=view.querySelector('.form-status'),button=form.querySelector('button[type="submit"]'),fallback=form.querySelector('.standard-submit');
+  fallback.addEventListener('click',()=>{if(form.reportValidity())HTMLFormElement.prototype.submit.call(form);});
   form.addEventListener('submit',async e=>{
    e.preventDefault();
    if(button.disabled)return;
    const data=Object.fromEntries(new FormData(form));
    if(data._honey)return;
-   button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='Sending your message…';
+   fallback.hidden=true;button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='Sending your message…';
    try{
     const response=await fetch('https://formsubmit.co/ajax/yisabelandrade@gmail.com',{
-     method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)
+     method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)
     });
     const result=await response.json();
     const message=String(result.message||'');
@@ -76,7 +77,7 @@ function render(){
      throw new Error('Submission not accepted');
     }
    }catch{
-    status.textContent='Your message could not be sent. Please try again or email Isabel directly. Your message is still here.';
+    status.textContent='No confirmation was received. Your message is still here. You can use standard submission or email Isabel directly.';fallback.hidden=false;
    }finally{
     button.disabled=false;button.textContent='Submit';form.removeAttribute('aria-busy');
    }
