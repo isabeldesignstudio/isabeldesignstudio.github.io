@@ -65,7 +65,7 @@ function render(){
    fallback.hidden=true;button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='Sending your message…';
    try{
     const response=await fetch('https://formsubmit.co/ajax/yisabelandrade@gmail.com',{
-     method:'POST',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)
+     method:'POST',signal:AbortSignal.timeout(60000),headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)
     });
     const result=await response.json();
     const message=String(result.message||'');
