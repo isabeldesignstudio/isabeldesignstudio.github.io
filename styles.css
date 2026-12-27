@@ -77,3 +77,71 @@ dialog{padding:16px;max-width:min(92vw,900px);border:0;border-radius:16px;backgr
 /* Keep the desktop aspect-ratio composition within the viewport. */
 .home,.about{width:100%}
 @media(max-width:360px){.topbar nav a{padding-inline:9px}.mark{width:46px;right:7px}}
+
+
+/* Figma footer — shared by all portfolio views. */
+body{min-height:100svh;display:flex;flex-direction:column}
+.topbar,.site-footer{flex:none}
+#view{flex:1;min-height:0;min-width:0}
+.site-footer{background:#f7f7f8;color:#5b5b60;padding:34px clamp(24px,6.667vw,96px) 24px;font-family:Poppins,"Plus Jakarta Sans",sans-serif;font-size:14px;line-height:22px}
+.footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,50px);max-width:1248px;margin:auto}
+.footer-identity{max-width:470px;flex:1 1 380px}
+.site-footer p,.site-footer h2{margin:0}
+.footer-identity .footer-name{font-family:"Plus Jakarta Sans",Poppins,sans-serif;font-size:29px;font-weight:700;color:#343436;letter-spacing:-.02em;line-height:36px;margin-bottom:5px}
+.footer-group{flex:none;padding-top:5px;display:grid;gap:11px}
+.footer-group h2{font-family:"Plus Jakarta Sans",Poppins,sans-serif;color:#343436;font-size:12px;font-weight:700;letter-spacing:.07em;line-height:17px}
+.footer-group nav,.footer-social{display:flex;align-items:center;gap:22px}
+.footer-group nav a:hover,.footer-group nav a:focus-visible{text-decoration:underline;color:#343436}
+.footer-social{gap:10px}
+.footer-social a{display:flex;gap:11px;align-items:center;padding:11px 15px;line-height:20px;border:1px solid #ceced2;border-radius:22px;color:#343436;font-weight:600;font-family:"Plus Jakarta Sans",Poppins,sans-serif;white-space:nowrap;transition:background .2s,border-color .2s}
+.footer-social a span{color:#5b5b60;font-family:Arial,sans-serif;font-weight:400}
+.footer-social a:hover{background:white;border-color:#79797e}
+.footer-copyright{max-width:1248px;margin:24px auto 0;border-top:1px solid #dddddf;padding-top:24px;font-size:12px;line-height:19px}
+.form-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(min-width:851px){
+.home,.about{min-height:max(560px,calc(100svh - clamp(64px,5.49vw,94px) - 203px));width:100%;max-width:1800px}
+.home{aspect-ratio:1440/718}
+.home-logo{top:41.7%;left:34.9%}
+.home .brand{top:37.8%}.home .editorial{top:34.1%}.home .social{top:54.9%}.home .packaging{top:65.5%}.home .ui{top:71.2%}.hint{top:78.8%}
+.about{aspect-ratio:1440/761;min-height:620px}
+.about .portrait{top:20.5%}.about h1{top:51.8%}.about-copy{top:61.9%}.about .brand{top:34.6%}.about .editorial{top:33.8%}.about .social{top:52%}.about .packaging{top:58.8%}.about .ui{top:74.4%}
+.category,.contact{min-height:calc(100svh - clamp(64px,5.49vw,94px) - 203px)}
+}
+@media(max-width:1050px){.footer-main{flex-wrap:wrap}.footer-identity{flex-basis:100%;max-width:none}.footer-group{padding-top:0}}
+@media(max-width:540px){.site-footer{padding:28px 22px 20px}.footer-main{display:grid;gap:23px}.footer-identity .footer-name{font-size:25px;line-height:32px}.footer-copyright{margin-top:23px;padding-top:18px}.footer-group nav{gap:20px;flex-wrap:wrap}.footer-social{flex-wrap:wrap}}
+
+/* Project detail dialog based on the supplied Figma bento gallery. */
+#work-dialog{width:min(1104px,calc(100vw - 32px));max-width:none;max-height:calc(100svh - 32px);overflow:auto;padding:32px;border-radius:24px;color:#252528;box-shadow:0 22px 32px #12121a40}
+#work-dialog::backdrop{background:#111114db}
+.project-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.project-head>span{font-family:"Plus Jakarta Sans",Poppins,sans-serif;font-size:12px;font-weight:800;line-height:18px;letter-spacing:.09em;color:#56565d}
+#work-dialog .close{position:static;flex:0 0 44px;height:44px;width:44px;padding:0;display:grid;place-content:center;border:1px solid #e1e1e4;background:#f6f6f7;box-shadow:none;border-radius:22px;font:400 24px/30px Arial,sans-serif;color:#252528}
+#work-dialog .close:hover{background:#eeeef0}
+#project-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:32px;align-items:stretch}
+.project-gallery{display:grid;grid-template-columns:416fr 260fr;gap:12px;min-width:0}
+.wide-media,.narrow-media{display:flex;flex-direction:column;gap:12px;min-width:0}
+.project-gallery figure{margin:0;position:relative;isolation:isolate;overflow:hidden;border:1px solid #e1e1e4;border-radius:16px;background:#efeff1}
+.project-gallery figure img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+.project-gallery .gallery-hero{height:268px}
+.project-gallery .gallery-process{height:152px}
+.project-gallery .gallery-detail{height:176px}
+.project-gallery .gallery-result{height:244px}
+.project-gallery .gallery-process img{height:342.08%;top:-196.07%;object-fit:fill}
+.project-gallery .gallery-detail img{height:184.65%;top:-.04%;object-fit:fill}
+.project-gallery figcaption{position:absolute;bottom:0;left:0;right:0;z-index:1;padding:16px;font-family:"Plus Jakarta Sans",Poppins,sans-serif;font-weight:600;font-size:13px;line-height:19px;color:#56565d}
+.project-info{background:#f8f8f9;border:1px solid #e1e1e4;border-radius:16px;padding:24px;min-width:0}
+.project-tag{display:inline-block;background:#eeeef0;color:#56565d;font-family:"Plus Jakarta Sans",Poppins,sans-serif;font-size:13px;font-weight:600;border-radius:20px;padding:5px 11px;line-height:19px}
+.project-info h2{font-family:"Plus Jakarta Sans",Poppins,sans-serif;font-size:39px;font-weight:800;line-height:40px;letter-spacing:-.03em;margin:15px 0 0;overflow-wrap:anywhere}
+.project-overview{border-top:1px solid #dddde0;margin-top:23px;padding-top:23px}
+.project-overview h3{font-family:"Plus Jakarta Sans",Poppins,sans-serif;margin:0 0 8px;font-size:12px;font-weight:800;line-height:18px;letter-spacing:.08em;color:#56565d}
+#work-dialog .project-overview p{font:400 15px/24px Poppins,"Plus Jakarta Sans",sans-serif;margin:0;text-align:left;color:#56565d}
+.single-media{display:block}
+.single-media figure{height:100%;min-height:260px;aspect-ratio:277/182}
+.single-media figure img{position:static;width:100%;height:100%;object-fit:contain;max-height:65svh}
+@media(max-width:850px){
+#work-dialog{padding:22px}
+#project-content{grid-template-columns:minmax(0,1fr);gap:16px}
+.project-info{padding:20px}.project-info h2{font-size:30px;line-height:34px}
+.project-gallery .gallery-hero{height:clamp(150px,38vw,268px)}.project-gallery .gallery-process{height:clamp(105px,22vw,152px)}.project-gallery .gallery-detail{height:clamp(120px,25vw,176px)}.project-gallery .gallery-result{height:clamp(135px,35vw,244px)}
+}
+@media(max-width:540px){#work-dialog{padding:16px;border-radius:18px}.project-head{margin-bottom:14px}.project-gallery{gap:8px;grid-template-columns:1fr 1fr}.wide-media,.narrow-media{gap:8px}.project-gallery figure{border-radius:12px}.project-gallery figcaption{padding:8px;font-size:10px;line-height:14px}.project-gallery .gallery-hero,.project-gallery .gallery-result{height:160px}.project-gallery .gallery-process,.project-gallery .gallery-detail{height:110px}.project-info h2{font-size:28px;line-height:31px}.single-media figure{min-height:0}}
