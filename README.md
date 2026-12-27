@@ -14,8 +14,9 @@ The repository root is the website; no build command or paid service is required
 
 ## Status
 
-Home, About Me, Contact and five design categories are implemented, along with the shared Figma footer and public social links. Contact prepares a message in the visitor’s email application; it does not send or store messages on a server.
+Home, About Me, Contact and five design categories are implemented, along with the shared Figma footer and public social links. Contact submits inquiries through the free FormSubmit email relay to yisabelandrade@gmail.com. The recipient must activate the form using the first verification email before delivery can be confirmed. Visitor-submitted data is processed by FormSubmit; the site itself has no database.
 
 The Magic Play Ground project uses its original Figma gallery imagery, optimized for the web. Other projects retain their supplied preview art; additional original galleries and missing project assets have not yet been retrieved.
 
 The source Figma document remains unchanged. Artwork © Isabel Design Studio. Font licenses are included in the assets folder.
+

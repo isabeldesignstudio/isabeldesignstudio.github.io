@@ -145,3 +145,25 @@ body{min-height:100svh;display:flex;flex-direction:column}
 .project-gallery .gallery-hero{height:clamp(150px,38vw,268px)}.project-gallery .gallery-process{height:clamp(105px,22vw,152px)}.project-gallery .gallery-detail{height:clamp(120px,25vw,176px)}.project-gallery .gallery-result{height:clamp(135px,35vw,244px)}
 }
 @media(max-width:540px){#work-dialog{padding:16px;border-radius:18px}.project-head{margin-bottom:14px}.project-gallery{gap:8px;grid-template-columns:1fr 1fr}.wide-media,.narrow-media{gap:8px}.project-gallery figure{border-radius:12px}.project-gallery figcaption{padding:8px;font-size:10px;line-height:14px}.project-gallery .gallery-hero,.project-gallery .gallery-result{height:160px}.project-gallery .gallery-process,.project-gallery .gallery-detail{height:110px}.project-info h2{font-size:28px;line-height:31px}.single-media figure{min-height:0}}
+
+
+/* About: reserve separate space for the decorative keychain, labels and bio. */
+.about .keychain{pointer-events:none}
+@media(min-width:1051px){
+ .about .keychain{top:38.5%;left:21%;width:14%;transform:none}
+ .about .packaging{left:7%;top:67%}
+ .about .ui{left:66%}
+}
+@media(min-width:851px) and (max-width:1050px){
+ .about{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;aspect-ratio:auto;min-height:0;padding:72px 22px 44px}
+ .about .portrait,.about h1,.about-copy,.about .keychain{position:static;transform:none}
+ .about .portrait{width:200px}
+ .about .keychain{width:110px;margin:-12px 0}
+ .about h1{font-size:36px}
+ .about-copy{width:min(100%,480px);font-size:15px}
+ .about .category-pills{position:static;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px 14px;width:100%;max-width:580px}
+ .about .pill{position:relative;inset:auto;height:46px;font-size:15px;padding:0 18px}
+ .about .pill img{width:24px}
+}
+.form-trap{display:none!important}
+form button:disabled{opacity:.6;cursor:wait}
