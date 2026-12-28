@@ -247,3 +247,32 @@ form button:disabled{opacity:.6;cursor:wait}
  .field-label,.service-field legend{font-size:14px}
  .service-option{min-height:44px}
 }
+
+
+/* Folder-shaped navigation tabs; the active folder follows the current route. */
+.topbar nav{align-items:flex-end;gap:5px}
+.topbar nav a,.topbar nav a.about-tab{
+ --folder-fill:#d0b1f5;--folder-tab:clamp(9px,.85vw,15px);
+ position:relative;isolation:isolate;height:calc(100% - clamp(15px,1.45vw,24px));
+ padding-top:4px;padding-bottom:2px;border-radius:5px 13px 0 0;
+ color:#30213d;background:var(--folder-fill);white-space:nowrap;
+ box-shadow:0 -1px 0 #ffffff35 inset;transition:background .2s,color .2s;
+}
+.topbar nav a::before{
+ content:"";position:absolute;z-index:-1;left:0;bottom:calc(100% - 2px);
+ width:44%;height:var(--folder-tab);border-radius:7px 11px 0 0;
+ background:inherit;pointer-events:none;
+}
+.topbar nav a[aria-current="page"]{--folder-fill:var(--lime);color:#252525}
+.topbar nav a:hover,.topbar nav a:focus-visible{--folder-fill:var(--lime);color:#252525}
+.topbar nav a:focus-visible{outline:2px solid #252525;outline-offset:-4px}
+@media(max-width:850px){
+ .topbar nav{gap:3px}
+ .topbar nav a,.topbar nav a.about-tab{--folder-tab:9px;height:calc(100% - 15px);border-radius:4px 9px 0 0;padding-top:3px;padding-bottom:1px}
+ .topbar nav a::before{border-radius:5px 8px 0 0}
+}
+@media(max-width:390px){
+ .topbar nav{gap:2px}
+ .topbar nav a,.topbar nav a.about-tab{padding-inline:6px}
+}
+@media(prefers-contrast:more){.topbar nav a,.topbar nav a.about-tab{border:1px solid #252525}}
