@@ -83,7 +83,7 @@ dialog{padding:16px;max-width:min(92vw,900px);border:0;border-radius:16px;backgr
 body{min-height:100svh;display:flex;flex-direction:column}
 .topbar,.site-footer{flex:none}
 #view{flex:1;min-height:0;min-width:0}
-.site-footer{background:#f7f7f8;color:#5b5b60;padding:34px clamp(24px,6.667vw,96px) 24px;font-family:Poppins,"Plus Jakarta Sans",sans-serif;font-size:14px;line-height:22px}
+.site-footer{background:var(--lime);color:#343436;padding:34px clamp(24px,6.667vw,96px) 24px;font-family:Poppins,"Plus Jakarta Sans",sans-serif;font-size:14px;line-height:22px}
 .footer-main{display:flex;justify-content:space-between;align-items:flex-start;gap:clamp(20px,3vw,50px);max-width:1248px;margin:auto}
 .footer-identity{max-width:470px;flex:1 1 380px}
 .site-footer p,.site-footer h2{margin:0}
@@ -93,10 +93,10 @@ body{min-height:100svh;display:flex;flex-direction:column}
 .footer-group nav,.footer-social{display:flex;align-items:center;gap:22px}
 .footer-group nav a:hover,.footer-group nav a:focus-visible{text-decoration:underline;color:#343436}
 .footer-social{gap:10px}
-.footer-social a{display:flex;gap:11px;align-items:center;padding:11px 15px;line-height:20px;border:1px solid #ceced2;border-radius:22px;color:#343436;font-weight:600;font-family:"Plus Jakarta Sans",Poppins,sans-serif;white-space:nowrap;transition:background .2s,border-color .2s}
-.footer-social a span{color:#5b5b60;font-family:Arial,sans-serif;font-weight:400}
+.footer-social a{display:flex;gap:11px;align-items:center;padding:11px 15px;line-height:20px;border:1px solid #65720b;border-radius:22px;color:#343436;font-weight:600;font-family:"Plus Jakarta Sans",Poppins,sans-serif;white-space:nowrap;transition:background .2s,border-color .2s}
+.footer-social a span{color:#343436;font-family:Arial,sans-serif;font-weight:400}
 .footer-social a:hover{background:white;border-color:#79797e}
-.footer-copyright{max-width:1248px;margin:24px auto 0;border-top:1px solid #dddddf;padding-top:24px;font-size:12px;line-height:19px}
+.footer-copyright{max-width:1248px;margin:24px auto 0;border-top:1px solid #65720b;padding-top:24px;font-size:12px;line-height:19px}
 .form-note a{color:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(min-width:851px){
 .home,.about{min-height:max(560px,calc(100svh - clamp(64px,5.49vw,94px) - 203px));width:100%;max-width:1800px}
@@ -205,21 +205,6 @@ form button:disabled{opacity:.6;cursor:wait}
 }
 @media(max-width:850px){html[lang="es"] .hint span{white-space:normal;max-width:100%}}
 
-/* Scalloped lime footer, matching the supplied Figma direction on every route. */
-.site-footer{--footer-wave:clamp(22px,3.3vw,48px);position:relative;background:var(--lime);color:#fff;margin-top:var(--footer-wave);padding-top:clamp(24px,3.2vw,48px);font-family:"Plus Jakarta Sans",Poppins,sans-serif}
-.site-footer::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:var(--footer-wave);background:
- radial-gradient(ellipse at 50% 100%,var(--lime) 69%,transparent 70%) 0 100%/calc(var(--footer-wave)*2.15) 100% repeat-x,
- radial-gradient(ellipse at 50% 100%,var(--lime) 69%,transparent 70%) calc(var(--footer-wave)*.77) 100%/calc(var(--footer-wave)*1.6) 70% repeat-x;
- pointer-events:none}
-.site-footer .footer-name,.site-footer h2,.site-footer a,.site-footer .footer-social a span{color:#fff}
-.site-footer .footer-name{font-size:clamp(23px,2.1vw,31px);line-height:1.2}
-.site-footer .footer-social a{border-color:#ffffffb5;background:transparent}
-.site-footer .footer-social a:hover,.site-footer .footer-social a:focus-visible{background:#ffffff38;border-color:#fff;color:#252525}
-.site-footer .footer-group nav a:hover,.site-footer .footer-group nav a:focus-visible{color:#252525}
-.site-footer .footer-copyright{border-color:#ffffff8a}
-.site-footer p,.site-footer h2,.site-footer a,.site-footer .footer-copyright{text-shadow:0 1px 2px #58660077}
-@media(prefers-contrast:more){.site-footer,.site-footer .footer-name,.site-footer h2,.site-footer a,.site-footer .footer-social a span{color:#202020;text-shadow:none}}
-@media(max-width:540px){.site-footer{padding-top:20px}.footer-main{gap:22px}.footer-copyright{padding-top:18px}.footer-group nav{gap:18px}}
 /* Expanded project inquiry: compact, natural single-column reading order, phone/email side by side on desktop. */
 .project-contact{max-width:930px;padding-top:clamp(85px,9vw,145px);padding-bottom:clamp(42px,6vw,90px)}
 .project-contact h1{margin-bottom:38px}
