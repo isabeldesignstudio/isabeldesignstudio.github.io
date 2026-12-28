@@ -387,22 +387,6 @@ body,form,input,textarea,dialog,.close,.standard-submit,
  .topbar nav a[data-route="contact"]{border:1px solid var(--ink)}
 }
 
-/* Image-only project tiles, with no overlaid captions. */
+
+/* Keep project images free of decorative overlay captions. */
 .project-gallery figcaption{display:none}
-#work-dialog.compact-gallery #project-content{display:flex;flex-direction:column;gap:18px}
-#work-dialog.compact-gallery .project-info{order:-1;background:transparent;border:0;padding:0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-#work-dialog.compact-gallery .project-info h2{order:-1;font-size:clamp(24px,3vw,36px);margin:0;line-height:1.2}
-#work-dialog.compact-gallery .project-tag{background:#dddde0}
-.compact-bento{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:12px;align-items:stretch}
-.compact-bento .gallery-cover{aspect-ratio:277/182;min-height:0}
-.compact-bento .gallery-cover img{position:static;inset:auto;width:100%;height:100%;object-fit:contain;max-height:65svh}
-.compact-bento .gallery-logo{display:grid;place-items:center;background:#1e1e1e;padding:clamp(16px,3vw,36px)}
-.compact-bento .gallery-logo img{position:static;inset:auto;width:100%;height:auto;max-height:160px;object-fit:contain}
-.compact-bento.single-media{grid-template-columns:minmax(0,1fr);width:min(100%,760px);margin-inline:auto}
-.compact-bento.single-media .gallery-cover{aspect-ratio:auto;min-height:0}
-.compact-bento.single-media .gallery-cover img{height:auto}
-@media(max-width:540px){
- .compact-bento{grid-template-columns:1fr}
- .compact-bento .gallery-logo{min-height:105px;padding:22px}
- .compact-bento .gallery-logo img{max-width:58%;max-height:100px}
-}
