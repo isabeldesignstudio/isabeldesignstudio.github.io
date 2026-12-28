@@ -55,19 +55,11 @@ function renderCards(c){
  view.querySelector('#carousel-status').textContent=`${t('showing')} ${start+1}–${start+step} ${t('of')} ${total} ${t('slots')}`;
  cards.querySelectorAll('button[data-index]').forEach(b=>b.onclick=()=>openProject(c,Number(b.dataset.index)));
 }
-// Original project media only: add more exported images here when available.
-const projectExtras={
- 'brand:1':{logo:'assets/graphic-5.png'},
- 'brand:2':{logo:'assets/graphic-9.png'}
-};
 function openProject(c,i){
  const title=esc(catLabel(c,i)),cat=esc(catTitle(c)),isMagic=c.key==='brand'&&i===0;
- const extra=projectExtras[c.key+':'+i];
- const cover=`<figure class="gallery-cover"><img src="assets/${c.key}-${i+1}.png" alt="${title}"></figure>`;
- const media=isMagic?`<div class="project-gallery" aria-label="${t('magicGallery')}"><div class="wide-media"><figure class="gallery-hero"><img src="assets/projects/magic-play-ground/hero.webp" alt="${t('heroAlt')}"></figure><figure class="gallery-process"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('processAlt')}"></figure></div><div class="narrow-media"><figure class="gallery-detail"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('detailAlt')}"></figure><figure class="gallery-result"><img src="assets/projects/magic-play-ground/final.webp" alt="${t('resultAlt')}"></figure></div></div>`:extra?`<div class="project-gallery compact-bento" aria-label="${title}">${cover}<figure class="gallery-logo"><img src="${extra.logo}" alt="${title}"></figure></div>`:`<div class="project-gallery compact-bento single-media" aria-label="${title}">${cover}</div>`;
+ const media=isMagic?`<div class="project-gallery" aria-label="${t('magicGallery')}"><div class="wide-media"><figure class="gallery-hero"><img src="assets/projects/magic-play-ground/hero.webp" alt="${t('heroAlt')}"></figure><figure class="gallery-process"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('processAlt')}"></figure></div><div class="narrow-media"><figure class="gallery-detail"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('detailAlt')}"></figure><figure class="gallery-result"><img src="assets/projects/magic-play-ground/final.webp" alt="${t('resultAlt')}"></figure></div></div>`:`<div class="project-gallery single-media"><figure><img src="assets/${c.key}-${i+1}.png" alt="${title}"></figure></div>`;
  const projectInfo=`<aside class="project-info"><span class="project-tag">${cat}</span><h2 id="project-title">${title}</h2>${isMagic?`<div class="project-overview"><h3>${t('aboutProject')}</h3><p>${esc(t('magicDescription'))}</p></div>`:''}</aside>`;
  dialog.classList.toggle('full-gallery',isMagic);
- dialog.classList.toggle('compact-gallery',!isMagic);
  document.querySelector('#project-content').innerHTML=media+projectInfo;
  dialog.showModal();
 }
