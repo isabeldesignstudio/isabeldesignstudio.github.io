@@ -20,3 +20,7 @@ The Magic Play Ground project uses its original Figma gallery imagery, optimized
 
 The source Figma document remains unchanged. Artwork © Isabel Design Studio. Font licenses are included in the assets folder.
 
+
+## Bilingual portfolio and contact form
+
+English and Spanish are built into the site (no translation service). The visitor's choice is saved locally. Project names and original artwork remain unchanged; interface text, portfolio captions, accessibility labels, and form validation are translated. The project inquiry accepts contact details, brand information, multiple services, project description, an estimated budget in the visitor's own currency, and referral source. No price list is implied. FormSubmit remains the configured email destination; an unconfirmed response retains the entered data and offers a standard submission alternative. Email delivery requires successful activation and a live test.
