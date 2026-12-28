@@ -343,3 +343,8 @@ body,form,input,textarea,dialog,.close,.standard-submit,
  .about .about-portrait-wrap .keychain{width:132%;left:-70%}
 }
 @media(prefers-reduced-motion:reduce){.about .about-portrait-wrap .keychain{animation:none!important}}
+
+/* Center gallery contents slightly above the viewport midpoint on desktop. */
+@media(min-width:851px){
+ .category:not(.brand-page){justify-content:center;padding-block:clamp(44px,6vh,64px) clamp(90px,15vh,145px)}
+}
