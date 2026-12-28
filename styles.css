@@ -276,3 +276,70 @@ form button:disabled{opacity:.6;cursor:wait}
  .topbar nav a,.topbar nav a.about-tab{padding-inline:6px}
 }
 @media(prefers-contrast:more){.topbar nav a,.topbar nav a.about-tab{border:1px solid #252525}}
+
+/* Centered first-screen composition and soft neutral background. */
+:root{--surface:#EEEEF0}
+body,form,input,textarea,dialog,.close,.standard-submit,
+.project-contact input:not([type=checkbox]):not([type=hidden]),
+.project-contact textarea,.project-contact select{background:var(--surface)}
+.footer-social a:hover,.lang-switch button:hover{background:var(--surface)}
+/* The accessory is anchored to the portrait, not to the page. */
+.about-portrait-wrap{position:relative;isolation:isolate;flex:none}
+.about .about-portrait-wrap .portrait{position:relative;inset:auto;width:100%;margin:0;transform:none}
+.about .about-portrait-wrap .keychain{
+ position:absolute;top:-28%;left:-86%;width:148%;max-width:none;
+ margin:0;transform:none;transform-origin:76% 26%;z-index:2;
+ pointer-events:auto;animation:keychain-shake 5s ease-in-out infinite;
+}
+.about .about-portrait-wrap .keychain:hover{animation:keychain-shake .65s ease-in-out infinite}
+@keyframes keychain-shake{
+ 0%,78%,100%{transform:rotate(0)}
+ 82%{transform:rotate(-5deg)}
+ 86%{transform:rotate(5deg)}
+ 90%{transform:rotate(-3deg)}
+ 94%{transform:rotate(2deg)}
+ 97%{transform:rotate(-1deg)}
+}
+@media(min-width:851px){
+ .home{aspect-ratio:auto;min-height:max(520px,calc(100svh - clamp(64px,5.49vw,94px)))}
+ .home-logo{top:46%;left:48%;transform:translate(-50%,-50%)}
+ .home .brand{top:30%}.home .editorial{top:25%}.home .social{top:48%}
+ .home .packaging{top:61%}.home .ui{top:66%}.hint{top:80%}
+ .category{min-height:calc(100svh - clamp(64px,5.49vw,94px));padding:clamp(55px,9vh,96px) 0 56px}
+ .category-title,.brand-page .category-title{margin-bottom:clamp(24px,5vh,52px)}
+ .category.brand-page{padding-top:clamp(50px,8vh,84px)}
+ .brand-page .carousel{margin-bottom:clamp(30px,6vh,65px)}
+ .project-contact{padding-top:clamp(48px,8vh,82px)}
+}
+@media(min-width:1051px){
+ .about{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  aspect-ratio:auto;min-height:max(570px,calc(100svh - clamp(64px,5.49vw,94px) - 203px));
+  padding:clamp(55px,8vh,88px) 0 40px;gap:0}
+ .about-portrait-wrap{width:15.1%;margin-left:-1.9%}
+ .about h1{position:static;transform:none;margin:18px 0 10px;line-height:1.2}
+ .about-copy{position:static;width:28.3%}
+ .about-copy p:last-child{margin-bottom:0}
+ .about .brand{left:12.5%;top:24%}
+ .about .editorial{left:61.1%;top:23%}
+ .about .social{top:43%}
+ .about .packaging{left:7%;top:51%}
+ .about .ui{left:66%;top:69%}
+}
+@media(max-width:1050px){
+ .about{padding:60px 22px 40px;gap:16px}
+ .about-portrait-wrap{width:min(200px,48vw);margin-left:clamp(36px,8vw,70px)}
+ .about .about-portrait-wrap .keychain{width:138%;left:-76%;top:-24%}
+ .about h1{margin:6px 0 0;line-height:1.2}
+ .about-copy p:last-child{margin-bottom:0}
+}
+@media(max-width:850px){
+ .home{padding:44px 22px 70px}
+ .category,.category.brand-page{padding-top:55px}
+ .category-title{margin-bottom:30px}
+ .project-contact{padding-top:54px}
+}
+@media(max-width:390px){
+ .about-portrait-wrap{width:45vw;margin-left:42px}
+ .about .about-portrait-wrap .keychain{width:132%;left:-70%}
+}
+@media(prefers-reduced-motion:reduce){.about .about-portrait-wrap .keychain{animation:none!important}}
