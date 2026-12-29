@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Isabel Design Studio</title>
 <meta name="description" content="Isabel Design Studio — brand, social media, packaging, editorial and UI design.">
-<link rel="icon" href="assets/graphic-2.png"><link rel="stylesheet" href="styles.css?v=20261228i">
-<script src="app.js?v=20261228i" defer></script>
+<link rel="icon" href="assets/graphic-2.png"><link rel="stylesheet" href="styles.css?v=20261229a">
+<script src="app.js?v=20261229a" defer></script>
 </head>
 <body>
 <header class="topbar"><a class="mark" href="#home" aria-label="Isabel Design Studio home" data-aria="brandHome"><img src="assets/graphic-2.png" alt=""></a><nav aria-label="Main navigation" data-aria="mainNav">
@@ -24,5 +24,15 @@
  <div class="project-head"><span data-t="projectDetails">PROJECT DETAILS</span><button class="close" aria-label="Close project" data-aria="closeProject">×</button></div>
  <div id="project-content"></div>
 </dialog>
+<dialog id="image-zoom" aria-label="Image viewer" data-aria="zoomViewer">
+ <div class="zoom-toolbar"><span class="zoom-title"></span><div class="zoom-controls">
+  <button type="button" class="zoom-control" data-zoom="out" aria-label="Zoom out" data-aria="zoomOut">−</button>
+  <output class="zoom-percent" aria-live="polite">100%</output>
+  <button type="button" class="zoom-control" data-zoom="in" aria-label="Zoom in" data-aria="zoomIn">+</button>
+  <button type="button" class="zoom-control" data-zoom="fit" data-t="zoomReset">Fit image</button>
+ </div><button type="button" class="zoom-close" aria-label="Close enlarged image" data-aria="zoomClose">×</button></div>
+ <div class="zoom-stage" tabindex="0"><div class="zoom-canvas"><img class="zoom-image" alt="" draggable="false"></div></div>
+</dialog>
+
 <noscript>Enable JavaScript to navigate the portfolio. / Activa JavaScript para navegar por el portafolio.</noscript>
 </body></html>

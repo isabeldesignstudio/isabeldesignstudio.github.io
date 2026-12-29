@@ -390,3 +390,24 @@ body,form,input,textarea,dialog,.close,.standard-submit,
 
 /* Keep project images free of decorative overlay captions. */
 .project-gallery figcaption{display:none}
+
+/* The original project tiles remain unchanged; the image viewer is a separate top-layer dialog. */
+.project-gallery .zoom-tile{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:transparent;cursor:zoom-in;z-index:3;border-radius:inherit;padding:0}
+.project-gallery .zoom-tile:focus-visible{outline:3px solid var(--lime);outline-offset:-4px}
+#image-zoom{width:min(1500px,calc(100vw - 24px));height:calc(100dvh - 24px);max-width:none;max-height:none;border:0;border-radius:20px;padding:14px;overflow:hidden;background:#202024;color:#fff;box-shadow:0 20px 70px #0007}
+#image-zoom[open]{display:flex;flex-direction:column;gap:12px}
+#image-zoom::backdrop{background:#111114d9}
+.zoom-toolbar{display:flex;align-items:center;gap:10px;min-height:44px;flex-wrap:wrap}
+.zoom-title{flex:1 1 150px;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.zoom-controls{display:flex;align-items:center;gap:7px;margin-left:auto;flex-shrink:0}
+#image-zoom .zoom-control,#image-zoom .zoom-close{border:0;border-radius:999px;background:#3c3c40;color:#fff;min-width:42px;height:42px;padding:0 12px;display:grid;place-items:center;line-height:1;font:600 20px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+#image-zoom .zoom-control:hover,#image-zoom .zoom-close:hover{background:var(--lime);color:var(--ink)}
+#image-zoom .zoom-control:disabled{opacity:.4;cursor:default}
+#image-zoom .zoom-control[data-zoom="fit"]{font-size:12px}
+.zoom-percent{font-size:12px;min-width:47px;text-align:center;font-variant-numeric:tabular-nums}
+.zoom-stage{flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;background:#18181b;border-radius:12px;outline:none;scrollbar-color:#777 #242428;touch-action:pan-x pan-y}
+.zoom-canvas{display:grid;place-items:center;min-width:100%;min-height:100%;width:100%;height:100%}
+#image-zoom .zoom-image{display:block;flex:none;max-width:none;max-height:none;width:auto;height:auto;object-fit:contain;user-select:none;cursor:zoom-in}
+#image-zoom .is-zoomed .zoom-image{cursor:grab}
+#image-zoom .is-zoomed .zoom-image:active{cursor:grabbing}
+@media(max-width:540px){#image-zoom{height:calc(100dvh - 12px);width:calc(100vw - 12px);padding:10px;border-radius:14px}.zoom-toolbar{gap:6px}.zoom-title{flex-basis:100%;font-size:12px}.zoom-controls{margin-left:0}.zoom-close{margin-left:auto}#image-zoom .zoom-control,#image-zoom .zoom-close{height:40px;min-width:40px;padding:0 10px}}
