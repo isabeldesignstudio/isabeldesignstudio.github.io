@@ -411,3 +411,8 @@ body,form,input,textarea,dialog,.close,.standard-submit,
 #image-zoom .is-zoomed .zoom-image{cursor:grab}
 #image-zoom .is-zoomed .zoom-image:active{cursor:grabbing}
 @media(max-width:540px){#image-zoom{height:calc(100dvh - 12px);width:calc(100vw - 12px);padding:10px;border-radius:14px}.zoom-toolbar{gap:6px}.zoom-title{flex-basis:100%;font-size:12px}.zoom-controls{margin-left:0}.zoom-close{margin-left:auto}#image-zoom .zoom-control,#image-zoom .zoom-close{height:40px;min-width:40px;padding:0 10px}}
+
+/* Florist storefront: original Figma image-fill positions. */
+.project-gallery.florist-gallery .gallery-process img{height:1321.95%;top:-782.48%;left:.09%;object-fit:fill}
+.project-gallery.florist-gallery .gallery-detail img{height:267.45%;top:-167.59%;left:.16%;object-fit:fill}
+.project-gallery.florist-gallery .gallery-result img{height:192.91%;top:3.46%;left:.16%;object-fit:fill}

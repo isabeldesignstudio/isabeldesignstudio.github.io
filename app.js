@@ -132,9 +132,12 @@ function bindProjectZoom(){
 
 function openProject(c,i){
  const title=esc(catLabel(c,i)),cat=esc(catTitle(c)),isMagic=c.key==='brand'&&i===0;
- const media=isMagic?`<div class="project-gallery" aria-label="${t('magicGallery')}"><div class="wide-media"><figure class="gallery-hero"><img src="assets/projects/magic-play-ground/hero.webp" alt="${t('heroAlt')}"></figure><figure class="gallery-process"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('processAlt')}"></figure></div><div class="narrow-media"><figure class="gallery-detail"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('detailAlt')}"></figure><figure class="gallery-result"><img src="assets/projects/magic-play-ground/final.webp" alt="${t('resultAlt')}"></figure></div></div>`:`<div class="project-gallery single-media"><figure><img src="assets/${c.key}-${i+1}.png" alt="${title}"></figure></div>`;
+ const isFlorist=c.key==='ui'&&i===0;
+ const floristImage=(role,file)=>`<figure class="gallery-${role}"><img src="assets/projects/florist/${file}.webp" alt="${title} — ${esc(t(role==='hero'?'hero':role==='process'?'process':role==='detail'?'detail':'result'))}"></figure>`;
+ const floristMedia=`<div class="project-gallery florist-gallery" aria-label="${title}"><div class="wide-media">${floristImage('hero','hero')}${floristImage('process','process')}</div><div class="narrow-media">${floristImage('detail','detail')}${floristImage('result','detail')}</div></div>`;
+ const media=isFlorist?floristMedia:isMagic?`<div class="project-gallery" aria-label="${t('magicGallery')}"><div class="wide-media"><figure class="gallery-hero"><img src="assets/projects/magic-play-ground/hero.webp" alt="${t('heroAlt')}"></figure><figure class="gallery-process"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('processAlt')}"></figure></div><div class="narrow-media"><figure class="gallery-detail"><img src="assets/projects/magic-play-ground/process.webp" alt="${t('detailAlt')}"></figure><figure class="gallery-result"><img src="assets/projects/magic-play-ground/final.webp" alt="${t('resultAlt')}"></figure></div></div>`:`<div class="project-gallery single-media"><figure><img src="assets/${c.key}-${i+1}.png" alt="${title}"></figure></div>`;
  const projectInfo=`<aside class="project-info"><span class="project-tag">${cat}</span><h2 id="project-title">${title}</h2>${isMagic?`<div class="project-overview"><h3>${t('aboutProject')}</h3><p>${esc(t('magicDescription'))}</p></div>`:''}</aside>`;
- dialog.classList.toggle('full-gallery',isMagic);
+ dialog.classList.toggle('full-gallery',isMagic||isFlorist);
  document.querySelector('#project-content').innerHTML=media+projectInfo;
  bindProjectZoom();dialog.showModal();
 }
